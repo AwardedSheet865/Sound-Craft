@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>声纹 SoundCraft · Figma 9屏设计规范与实机交互原型 (360×800dp)</title>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <!-- Studio Header -->
+  <div class="studio-bar">
+    <div class="studio-title-group">
+      <div class="studio-title">SoundCraft · 声纹 9 屏设计稿与实机交互原型 / 9화면 디자인 및 인터랙티브 데모 (360×800dp)</div>
+      <div class="studio-sub">最终定稿版 · 已移除顶部状态栏 · 全程丝滑微动效 · 5 国语言无缝切换 / 최종본 · 스테이터스 바 삭제 · 인터랙션 애니메이션 적용</div>
+    </div>
+    <div class="studio-controls">
+      <button id="modeDemoBtn" class="studio-btn" aria-pressed="true" type="button">
+        <span class="btn-zh">实机交互演示</span><span class="btn-ko">인터랙티브 데모</span>
+      </button>
+      <button id="modeCanvasBtn" class="studio-btn" aria-pressed="false" type="button">
+        <span class="btn-zh">9 屏设计总览</span><span class="btn-ko">9개 아트보드 보기</span>
+      </button>
+      <button id="goSplashBtn" class="studio-btn" aria-pressed="true" type="button">
+        <span class="btn-zh">欢迎页 / 引导</span><span class="btn-ko">웰컴 · 온보딩</span>
+      </button>
+      <button id="toggleThumbOverlay" class="studio-btn" aria-pressed="false" type="button">
+        <span class="btn-zh">45% 拇指热区</span><span class="btn-ko">하단 45% 엄지 핫존</span>
+      </button>
+      <button id="toggleSpecOverlay" class="studio-btn" aria-pressed="false" type="button">
+        <span class="btn-zh">MD3 规范标尺</span><span class="btn-ko">MD3 규격 가이드</span>
+      </button>
+      <button id="resetAllBtn" class="studio-btn" type="button">
+        <span class="btn-zh">全部重置关闭</span><span class="btn-ko">초기화 (전체 OFF)</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- MODE 1: INTERACTIVE 360×800px PROTOTYPE -->
+  <div id="demoWorkspace" class="workspace">
+    <div class="phone-shell" id="phoneShell">
+      <!-- Optional Overlays -->
+      <svg id="thumbOverlay" class="overlay-layer" viewBox="0 0 360 800" width="360" height="800">
+        <line x1="0" y1="486" x2="360" y2="486" stroke="#7CE8F8" stroke-width="1.5" stroke-dasharray="6 4" />
+        <path d="M 360 800 L 360 486 A 360 360 0 0 0 0 730 L 0 800 Z" fill="rgba(124, 232, 248, 0.09)" />
+        <rect x="64" y="472" width="232" height="24" rx="12" fill="#17182B" stroke="#7CE8F8" stroke-width="1" />
+        <text x="180" y="488" text-anchor="middle" fill="#CFFAFE" font-size="10" font-weight="600">底部拇指热区 / 하단 45% 엄지 핫존</text>
+      </svg>
+      <svg id="specOverlay" class="overlay-layer" viewBox="0 0 360 800" width="360" height="800">
+        <rect x="0" y="0" width="16" height="800" fill="rgba(242, 107, 122, 0.16)" />
+        <rect x="344" y="0" width="16" height="800" fill="rgba(242, 107, 122, 0.16)" />
+        <rect x="0" y="0" width="360" height="60" fill="rgba(208, 188, 255, 0.12)" stroke="#D0BCFF" stroke-width="1" />
+        <text x="180" y="18" text-anchor="middle" fill="#D0BCFF" font-size="9" font-weight="600">360dp · 16dp Margin · 56dp Top Bar · 54dp Corner FAB</text>
+      </svg>
+
+      <!-- 01_Welcome_P1 -->
+      <div id="splashPage1" class="onboard-screen">
+        <div>
+          <div style="margin-top: 10px;">
+            <div class="lang-strip-dark">
+              <button class="lang-pill-dark" data-set-lang="zh-CN" aria-pressed="true" type="button">简体</button>
+              <button class="lang-pill-dark" data-set-lang="zh-TW" aria-pressed="false" type="button">繁體</button>
+              <button class="lang-pill-dark" data-set-lang="ja" aria-pressed="false" type="button">日本語</button>
+              <button class="lang-pill-dark" data-set-lang="ko" aria-pressed="false" type="button">한국어</button>
+              <button class="lang-pill-dark" data-set-lang="en" aria-pressed="false" type="button">EN</button>
+            </div>
+          </div>
+          <div class="splash-hero-center">
+            <div class="vinyl-emblem">
+              <svg width="46" height="46" viewBox="0 0 56 56" fill="none">
+                <circle cx="28" cy="28" r="24" stroke="rgba(208,188,255,0.22)" stroke-width="1"/>
+                <rect x="13" y="23" width="3.5" height="10" rx="1.75" fill="#9E93D8"/>
+                <rect x="20" y="16" width="3.5" height="24" rx="1.75" fill="#D0BCFF"/>
+                <rect x="26.5" y="11" width="3.5" height="34" rx="1.75" fill="#7CE8F8"/>
+                <rect x="33" y="17" width="3.5" height="22" rx="1.75" fill="#D0BCFF"/>
+                <rect x="40" y="23" width="3.5" height="10" rx="1.75" fill="#9E93D8"/>
+              </svg>
+            </div>
+            <div class="splash-name" id="splashName">声纹 SoundCraft</div>
+            <div class="splash-tagline" id="splashTagline">本地无损播放与老音源修复<br/>把调音台装进单手拇指区</div>
+          </div>
+        </div>
+
+        <div style="display:flex; flex-direction:column; gap:10px;">
+          <div class="splash-summary-card">
+            <div class="summary-card-head" id="summaryHead">本地音质，随时还原</div>
+            <div class="splash-note-row"><span class="note-bullet"></span><span class="note-text" id="splashNote1">在声波曲线上直接标出底噪与高频丢失，一点即修</span></div>
+            <div class="splash-note-row"><span class="note-bullet b2"></span><span class="note-text" id="splashNote2">常用按键全落在底部拇指热区，地铁单手盲操</span></div>
+            <div class="splash-note-row"><span class="note-bullet b3"></span><span class="note-text" id="splashNote3">20 个独立歌单记住播放秒数，支持选歌与路径扫描</span></div>
+          </div>
+          <button id="toPage2Btn" class="splash-cta" type="button">
+            <span id="toPage2Label">继续</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </button>
+          <div class="splash-foot" id="splashFoot">纯离线零广告 · 默认全部音效关闭</div>
+          <div class="gesture-bar"></div>
+        </div>
+      </div>
+
+      <!-- 02_Role_Split -->
+      <div id="splashPage2" class="onboard-screen hidden">
+        <div>
+          <div class="role-header">
+            <span class="role-step-tag" id="roleStepTag">第 2 / 2 步</span>
+            <div class="role-title" id="roleTitle">你是萌新还是老手？</div>
+            <div class="role-sub" id="roleSub">选择你的熟悉程度，为你匹配最合适的上手方式（随时可跳过）</div>
+          </div>
+        </div>
+        <div class="role-cards">
+          <button id="pickNoviceBtn" class="role-card" type="button">
+            <div class="role-card-top"><span class="role-pill-badge" id="noviceBadge">4 步圈画指引</span><span style="color:#989AB8;">›</span></div>
+            <div class="role-card-name" id="noviceTitle">我是萌新 · 需要界面引导</div>
+            <div class="role-card-desc" id="noviceDesc">在主界面逐一圈出声波体检、右下角快捷菜单、专业调音与歌单入口。</div>
+          </button>
+          <button id="pickVeteranBtn" class="role-card" type="button">
+            <div class="role-card-top"><span class="role-pill-badge" id="veteranBadge">零打扰直达</span><span style="color:#989AB8;">›</span></div>
+            <div class="role-card-name" id="veteranTitle">我是老手 · 直接进主界面</div>
+            <div class="role-card-desc" id="veteranDesc">跳过新手教程，立刻进入全功能默认关闭的极简声波修音主界面。</div>
+          </button>
+        </div>
+        <div style="display:flex; flex-direction:column; gap:6px;">
+          <div class="page-dots"><span class="page-dot"></span><span class="page-dot active"></span></div>
+          <button id="backToPage1Btn" class="back-link-btn" type="button">← 返回上一页</button>
+          <div class="gesture-bar"></div>
+        </div>
+      </div>
+
+      <!-- 03_Spotlight_Tour -->
+      <div id="tourOverlay" class="tour-overlay" role="dialog" aria-label="Novice Spotlight Guide">
+        <div id="tourRing" class="tour-ring"></div>
+        <div id="tourCard" class="tour-card">
+          <span id="tourStepBadge" class="tour-step-badge">步骤 1 / 4</span>
+          <div id="tourTitle" class="tour-title"></div>
+          <div id="tourDesc" class="tour-desc"></div>
+          <div class="tour-actions">
+            <button id="tourSkipBtn" class="tour-skip-btn" type="button">跳过引导</button>
+            <button id="tourNextBtn" class="tour-next-btn" type="button">下一步</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 04–08 MAIN PLAYER SCREEN -->
+      <div class="screen-content">
+
+        <header class="top-app-bar">
+          <div class="top-left-group">
+            <div class="brand-circle" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><line x1="4" y1="10" x2="4" y2="14"/><line x1="8" y1="7" x2="8" y2="17"/><line x1="12" y1="4" x2="12" y2="20"/><line x1="16" y1="8" x2="16" y2="16"/><line x1="20" y1="10" x2="20" y2="14"/></svg>
+            </div>
+            <div id="titleHomeBtn" class="app-bar-title">声波修音</div>
+          </div>
+          <div class="app-bar-right" id="topRightPills">
+            <button id="proModeBtn" class="top-pill-btn" aria-pressed="false" type="button">专业调音</button>
+            <button id="lyricsBtn" class="top-pill-btn" aria-pressed="false" type="button">双语歌词</button>
+          </div>
+        </header>
+
+        <main class="upper-stage" id="upperStage">
+          <section class="track-card">
+            <div class="cover-box">
+              <svg id="coverPlaceholderSvg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#8C8EB0" stroke-width="1.6">
+                <circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2.5"/><path d="M12 3v3M12 18v3"/>
+              </svg>
+              <svg id="coverArtSvg" style="display:none" width="52" height="52" viewBox="0 0 52 52">
+                <defs>
+                  <linearGradient id="figmaArtGrad" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#A855F7"/><stop offset="55%" stop-color="#6366F1"/><stop offset="100%" stop-color="#38BDF8"/>
+                  </linearGradient>
+                </defs>
+                <rect width="52" height="52" fill="url(#figmaArtGrad)"/>
+                <circle cx="26" cy="26" r="15" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="1.2"/>
+                <circle cx="26" cy="26" r="6" fill="rgba(255,255,255,0.22)"/>
+              </svg>
+            </div>
+            <div class="track-meta">
+              <div class="track-title" id="trackTitle">04_알수없는트랙(乱码).mp3</div>
+              <div class="track-artist" id="trackArtist">未知歌手 · 点下方「曲目补全」修复</div>
+              <div class="quality-row"><span class="quality-badge" id="qualityBadge">128kbps 老音源 · 高频受损</span></div>
+            </div>
+          </section>
+
+          <section class="clinic-card" id="clinicCard">
+            <div class="clinic-header">
+              <span class="clinic-title" id="clinicTitle">实时声波体检</span>
+              <span class="clinic-status-pill" id="clinicStatus">原声未处理</span>
+            </div>
+
+            <div id="spectrumWrap">
+              <div class="clinic-canvas-wrap" id="spectrumBox">
+                <canvas id="spectrumCanvas" width="304" height="142"></canvas>
+                <button id="pinNoise" class="diag-pin" style="left: 36%; top: 44%;" type="button" title="底噪">!</button>
+                <button id="pinHigh" class="diag-pin pin-high" style="left: 84%; top: 58%;" type="button" title="高频缺失">?</button>
+              </div>
+              <div class="clinic-legend" style="margin-top:6px;">
+                <div class="legend-dots">
+                  <span class="l-dot" id="legendNoise">底噪爆音</span>
+                  <span class="l-dot y" id="legendHigh">高频缺失</span>
+                </div>
+                <span id="legendRight">点标点查看详情</span>
+              </div>
+              <div class="diag-tooltip" id="diagTooltip" style="margin-top:6px;"></div>
+            </div>
+
+            <div id="lyricsView" class="lyrics-view">
+              <div class="lyric-line dim"><span class="lyric-ko">누구를 위해 누군가 기도하고 있나 봐</span><span class="lyric-zh" id="lyricSub1">似乎有人正在为谁默默祈祷</span></div>
+              <div class="lyric-line highlight"><span class="lyric-ko">숨죽여 쓴 사랑시가 낮게 들리는 듯해</span><span class="lyric-zh" id="lyricSub2">屏息写下的情诗仿佛低声回响</span></div>
+              <div class="lyric-line dim"><span class="lyric-ko">너에게로 선명히 날아가 늦지 않게 자리에 닿기를</span><span class="lyric-zh" id="lyricSub3">愿它清晰飞向你身边，不迟一分抵达</span></div>
+            </div>
+          </section>
+
+          <!-- Vertical 5-Band Pro EQ (Exact 07_Pro_EQ_Mode!) -->
+          <section id="proEqCard" class="pro-eq-card">
+            <div class="pro-eq-head">
+              <span id="proEqTitle">专业五段调音</span>
+              <span class="dac-tag" id="dacTagLabel">USB DAC 预设已匹配</span>
+            </div>
+            <div class="eq-bands">
+              <div class="eq-col"><span class="eq-val" id="eqVal0">0dB</span><div class="eq-fader" data-band="0" role="slider" aria-label="60Hz" aria-valuemin="-6" aria-valuemax="6" aria-valuenow="0"><div class="eq-track"><div class="eq-center-tick"></div><div class="eq-fill" id="eqFill0"></div><div class="eq-thumb" id="eqThumb0"></div></div></div><span class="eq-label">60Hz</span></div>
+              <div class="eq-col"><span class="eq-val" id="eqVal1">0dB</span><div class="eq-fader" data-band="1" role="slider" aria-label="230Hz" aria-valuemin="-6" aria-valuemax="6" aria-valuenow="0"><div class="eq-track"><div class="eq-center-tick"></div><div class="eq-fill" id="eqFill1"></div><div class="eq-thumb" id="eqThumb1"></div></div></div><span class="eq-label">230Hz</span></div>
+              <div class="eq-col"><span class="eq-val" id="eqVal2">0dB</span><div class="eq-fader" data-band="2" role="slider" aria-label="910Hz" aria-valuemin="-6" aria-valuemax="6" aria-valuenow="0"><div class="eq-track"><div class="eq-center-tick"></div><div class="eq-fill" id="eqFill2"></div><div class="eq-thumb" id="eqThumb2"></div></div></div><span class="eq-label">910Hz</span></div>
+              <div class="eq-col"><span class="eq-val" id="eqVal3">0dB</span><div class="eq-fader" data-band="3" role="slider" aria-label="4kHz" aria-valuemin="-6" aria-valuemax="6" aria-valuenow="0"><div class="eq-track"><div class="eq-center-tick"></div><div class="eq-fill" id="eqFill3"></div><div class="eq-thumb" id="eqThumb3"></div></div></div><span class="eq-label">4kHz</span></div>
+              <div class="eq-col"><span class="eq-val" id="eqVal4">0dB</span><div class="eq-fader" data-band="4" role="slider" aria-label="14kHz" aria-valuemin="-6" aria-valuemax="6" aria-valuenow="0"><div class="eq-track"><div class="eq-center-tick"></div><div class="eq-fill" id="eqFill4"></div><div class="eq-thumb" id="eqThumb4"></div></div></div><span class="eq-label">14kHz</span></div>
+            </div>
+          </section>
+        </main>
+
+        <!-- FAB Menu Scrim & 4 Split Pills -->
+        <div id="fabScrim" class="fab-scrim"></div>
+        <div id="fabMenuStack" class="fab-menu-stack" role="menu">
+          <button id="fabActionGuide" class="fab-sub-item" type="button">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+            <span id="fabSubGuide">语言与新手引导</span>
+          </button>
+          <button id="fabActionRestore" class="fab-sub-item" aria-pressed="false" type="button">
+            <svg viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3z"/></svg>
+            <span id="fabSubRestore">一键母带修音</span>
+          </button>
+          <button id="fabActionScan" class="fab-sub-item" type="button">
+            <svg viewBox="0 0 24 24"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/><line x1="12" y1="11" x2="12" y2="17"/><line x1="9" y1="14" x2="15" y2="14"/></svg>
+            <span id="fabSubScan">添加路径扫描</span>
+          </button>
+          <button id="fabActionSongs" class="fab-sub-item" type="button">
+            <svg viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+            <span id="fabSubSongs">选歌与多队列</span>
+          </button>
+        </div>
+
+        <section class="thumb-zone">
+          <div class="seek-block">
+            <input id="seekSlider" class="md-slider" type="range" min="0" max="258" value="84" aria-label="Seekbar" />
+            <div class="time-row"><span id="currentTimeLabel">01:24</span><span>04:18</span></div>
+          </div>
+
+          <div class="vocal-block">
+            <div class="vocal-labels">
+              <span id="vocalCoolLabel">清亮</span>
+              <span class="vocal-val" id="vocalValLabel">人声冷暖 · 0</span>
+              <span id="vocalWarmLabel">温润</span>
+            </div>
+            <input id="vocalSlider" class="md-slider" type="range" min="-5" max="5" step="1" value="0" aria-label="Vocal Warmth" />
+          </div>
+
+          <div class="chip-row" id="aiChipRow">
+            <button id="chipSpectrum" class="md-chip-btn" aria-pressed="false" type="button">
+              <svg class="chip-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+              <span id="chipSpectrumLabel">高频补全</span>
+            </button>
+            <button id="chipDenoise" class="md-chip-btn" aria-pressed="false" type="button">
+              <svg class="chip-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+              <span id="chipDenoiseLabel">底噪清理</span>
+            </button>
+            <button id="chipAutoTag" class="md-chip-btn" aria-pressed="false" type="button">
+              <svg class="chip-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+              <span id="chipAutoTagLabel">曲目补全</span>
+            </button>
+          </div>
+
+          <div class="transport-row">
+            <button id="playModeBtn" class="md-icon-btn" aria-label="Play Mode" aria-pressed="false" type="button">
+              <svg id="iconModeNone" viewBox="0 0 24 24"><line x1="4" y1="12" x2="19" y2="12"/><polyline points="14 7 19 12 14 17"/><line x1="21" y1="7" x2="21" y2="17"/></svg>
+              <svg id="iconModeList" style="display:none" viewBox="0 0 24 24"><polyline points="17 2 21 6 17 10"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 22 3 18 7 14"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>
+              <svg id="iconModeSingle" style="display:none" viewBox="0 0 24 24"><polyline points="17 2 21 6 17 10"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 22 3 18 7 14"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/><text x="12" y="15" text-anchor="middle" font-size="8.5" font-weight="700" fill="currentColor" stroke="none">1</text></svg>
+              <svg id="iconModeShuffle" style="display:none" viewBox="0 0 24 24"><polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/><polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/><line x1="4" y1="4" x2="9" y2="9"/></svg>
+            </button>
+            <button id="prevBtn" class="md-icon-btn" aria-label="Previous" type="button"><svg viewBox="0 0 24 24"><polygon points="19 20 9 12 19 4 19 20"/><line x1="5" y1="19" x2="5" y2="5"/></svg></button>
+            <button id="playBtn" class="play-fab" aria-label="Play or Pause" aria-pressed="false" type="button">
+              <svg id="playIcon" viewBox="0 0 24 24"><polygon points="7 4 20 12 7 20 7 4"/></svg>
+              <svg id="pauseIcon" style="display:none" viewBox="0 0 24 24"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>
+            </button>
+            <button id="nextBtn" class="md-icon-btn" aria-label="Next" type="button"><svg viewBox="0 0 24 24"><polygon points="5 4 15 12 5 20 5 4"/><line x1="19" y1="5" x2="19" y2="19"/></svg></button>
+            <button id="favBtn" class="md-icon-btn" aria-label="Favorite" aria-pressed="false" type="button"><svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button>
+          </div>
+
+          <div class="bottom-dock-row">
+            <button id="queueDockBtn" class="queue-dock" aria-expanded="false" type="button">
+              <div class="queue-dock-left">
+                <span class="queue-dock-label" id="queueDockSub">20 队列断点记忆 · 点击选歌</span>
+                <span class="queue-dock-name" id="activeQueueName">队列 1 · 早高峰通勤歌单</span>
+              </div>
+              <span class="queue-dock-badge" id="activeQueuePos">01:24 ▸</span>
+            </button>
+            <button id="mainFabBtn" class="md3-fab" aria-expanded="false" type="button">
+              <svg id="fabIconOpen" viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+              <svg id="fabIconClose" style="display:none" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+              <span class="md3-fab-label" id="fabLabel">选歌</span>
+            </button>
+          </div>
+          <div class="gesture-bar"></div>
+        </section>
+      </div>
+
+      <!-- 09_Queue_Sheet_Opaque (Exact Horizontal Tabs + Song List + Bottom Scan Bar & Lavender '+' FAB!) -->
+      <div id="sheetScrim" class="sheet-scrim"></div>
+      <div id="queueSheet" class="bottom-sheet" role="dialog" aria-label="Queue & Song Picker Sheet">
+        <div class="sheet-handle"></div>
+        <div class="sheet-header">
+          <span class="sheet-title" id="sheetTitle">歌单队列与曲目选择</span>
+          <button id="closeSheetBtn" class="md-icon-btn" style="width:32px;height:32px;" aria-label="Close" type="button">
+            <svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          </button>
+        </div>
+
+        <div class="lang-strip-dark" style="justify-content: flex-start;">
+          <button class="lang-pill-dark" data-set-lang="zh-CN" aria-pressed="true" type="button">简体</button>
+          <button class="lang-pill-dark" data-set-lang="zh-TW" aria-pressed="false" type="button">繁體</button>
+          <button class="lang-pill-dark" data-set-lang="ja" aria-pressed="false" type="button">日本語</button>
+          <button class="lang-pill-dark" data-set-lang="ko" aria-pressed="false" type="button">한국어</button>
+          <button class="lang-pill-dark" data-set-lang="en" aria-pressed="false" type="button">EN</button>
+        </div>
+
+        <div class="filter-row">
+          <span id="shortAudioLabel">自动隐藏 &lt;30s 短语音 / 铃声 (2条)</span>
+          <button id="shortAudioSwitch" class="md-switch" role="switch" aria-checked="false" type="button" aria-label="Hide short audio"></button>
+        </div>
+
+        <div class="queue-tabs-head">
+          <span id="queueTabsLabel">切换独立队列</span>
+          <span id="queueCountHint">共 20 队列</span>
+        </div>
+        <div class="queue-tabs" id="queueTabs"></div>
+
+        <div class="song-list-wrap" id="songListWrap"></div>
+
+        <!-- Bottom Manual Scan Path Input + Soft Lavender 52×52dp '+' FAB -->
+        <div class="sheet-bottom-scan">
+          <div class="scan-input-box">
+            <span class="scan-box-label" id="scanBoxLabel">添加本地路径扫描</span>
+            <input id="scanPathInput" class="scan-input" type="text" value="/Storage/Music/HiRes_2026/" aria-label="Folder Path" />
+          </div>
+          <button id="sheetScanFab" class="sheet-scan-fab" type="button" title="扫描路径并添加歌单">
+            <svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <div id="snackbar" class="snackbar" role="status"></div>
+    </div>
+
+    <!-- Right-side Bilingual Inspector Panel -->
+    <aside class="inspector-card">
+      <h2>实时状态与 9 屏快捷切换 / 실시간 상태 모니터</h2>
+      <div class="inspector-ko-sub">Figma 9화면 디자인과 100% 동일한 컬러·레이아웃·곡선 파형·불투명 시트로 동기화되었습니다.</div>
+
+      <div class="inspector-lang-row">
+        <span class="inspector-lang-title">语言切换 / 언어 전환</span>
+        <div class="lang-strip-dark">
+          <button class="lang-pill-dark" data-set-lang="zh-CN" aria-pressed="true" type="button">简体</button>
+          <button class="lang-pill-dark" data-set-lang="zh-TW" aria-pressed="false" type="button">繁體</button>
+          <button class="lang-pill-dark" data-set-lang="ja" aria-pressed="false" type="button">日本語</button>
+          <button class="lang-pill-dark" data-set-lang="ko" aria-pressed="false" type="button">한국어</button>
+          <button class="lang-pill-dark" data-set-lang="en" aria-pressed="false" type="button">EN</button>
+        </div>
+      </div>
+
+      <div class="quick-jump-row">
+        <button class="jump-btn" data-jump="splash1" type="button">01 欢迎页</button>
+        <button class="jump-btn" data-jump="splash2" type="button">02 萌新老手</button>
+        <button class="jump-btn" data-jump="tour" type="button">03 圈画引导</button>
+        <button class="jump-btn" data-jump="default" type="button">04 主屏全关</button>
+        <button class="jump-btn" data-jump="fab" type="button">05 FAB 展开</button>
+        <button class="jump-btn" data-jump="restored" type="button">06 修音激活</button>
+        <button class="jump-btn" data-jump="pro" type="button">07 专业 EQ</button>
+        <button class="jump-btn" data-jump="lyrics" type="button">08 双语歌词</button>
+        <button class="jump-btn" data-jump="queue" type="button">09 实色抽屉</button>
+      </div>
+
+      <div class="state-grid" id="stateGrid"></div>
+
+      <ul class="spec-list">
+        <li>
+          <strong>100% 对齐 Figma 视觉 / Figma 시안 100% 동기화：</strong>
+          采用深邃黑曜紫底色 + 柔和薰衣草紫 `#D0BCFF` 与 `#7B61FF` 点亮态、平滑面积曲线频谱、竖向 5 段 EQ 滑块与高亮双语歌词。
+          <span class="spec-ko">Figma 시안의 다크 라벤더 팔레트, 부드러운 곡선 스펙트럼, 세로형 5밴드 EQ, 하이라이트 가사 카드를 그대로 구현함.</span>
+        </li>
+        <li>
+          <strong>高对比不透明抽屉 + 横向队列切歌 / 불투명 바텀시트 + 탭 곡 선택：</strong>
+          实色 `#1B1C31` 抽屉内置横向队列标签，一键切换歌单并直接点选具体单曲，底部配路径扫描框与薰衣草色 `+` FAB。
+          <span class="spec-ko">불투명 시트 내 가로형 큐 탭으로 즉시 곡을 선택하고, 하단 경로 입력창과 라벤더 '+' FAB으로 폴더 스캔 가능.</span>
+        </li>
+      </ul>
+    </aside>
+  </div>
+
+  <!-- MODE 2: 9-SCREEN HORIZONTAL REVIEW BOARD -->
+  <section id="nineBoard" class="nine-board">
+    <div class="board-head">
+      <div class="board-title">SOUNDCRAFT · NINE-SCREEN MOBILE DESIGN REVIEW (360×800dp × 9)</div>
+      <div class="board-hint">点击任意画面卡片立即跳转对应实机可点击演示 / 카드를 클릭하면 해당 데모로 즉시 이동</div>
+    </div>
+    <div class="artboard-grid">
+      <div class="artboard-card" data-flow-target="splash1"><div class="artboard-meta"><span>01_Welcome_P1</span><span class="artboard-dim">360×800</span></div><div class="artboard-preview"><div><div class="ab-h">启动欢迎页 1</div><div class="ab-ko">웰컴 · 5개 국어</div></div><div class="ab-wire">顶部 5 语言 + 黑胶声纹 + 「本地音质，随时还原」摘要卡 + 薰衣草紫「继续 →」</div><div class="ab-foot"><span>点击进入演示</span><span>01</span></div></div></div>
+      <div class="artboard-card" data-flow-target="splash2"><div class="artboard-meta"><span>02_Role_Split</span><span class="artboard-dim">360×800</span></div><div class="artboard-preview"><div><div class="ab-h">萌新 / 老手分流</div><div class="ab-ko">초보자 vs 숙련자</div></div><div class="ab-wire">「你是萌新还是老手？」双卡片分流，萌新进引导，老手直达主屏</div><div class="ab-foot"><span>点击进入演示</span><span>02</span></div></div></div>
+      <div class="artboard-card" data-flow-target="tour"><div class="artboard-meta"><span>03_Spotlight_Tour</span><span class="artboard-dim">360×800</span></div><div class="artboard-preview"><div><div class="ab-h">4 步圈画引导</div><div class="ab-ko">스포트라이트 가이드</div></div><div class="ab-wire">薰衣草紫光圈精准框选声波体检卡 + 零重叠引导卡（含跳过按钮）</div><div class="ab-foot"><span>点击进入演示</span><span>03</span></div></div></div>
+      <div class="artboard-card" data-flow-target="default"><div class="artboard-meta"><span>04_Main_Default_OFF</span><span class="artboard-dim">360×800</span></div><div class="artboard-preview"><div><div class="ab-h">主屏全关闭态</div><div class="ab-ko">메인 기본 OFF</div></div><div class="ab-wire">100% 按钮默认关闭；平滑曲线频谱标出 ! 与 ?；右下角 54dp 选歌 FAB</div><div class="ab-foot"><span>点击进入演示</span><span>04</span></div></div></div>
+      <div class="artboard-card" data-flow-target="fab"><div class="artboard-meta"><span>05_FAB_Menu_Expanded</span><span class="artboard-dim">360×800</span></div><div class="artboard-preview"><div><div class="ab-h">右下角 FAB 展开</div><div class="ab-ko">FAB 메뉴 4개 펼침</div></div><div class="ab-wire">右下角圆形 × 按钮向上扇形展开 4 枚实色功能胶囊（选歌/扫描/修音/引导）</div><div class="ab-foot"><span>点击进入演示</span><span>05</span></div></div></div>
+      <div class="artboard-card" data-flow-target="restored"><div class="artboard-meta"><span>06_Main_Restored_ON</span><span class="artboard-dim">360×800</span></div><div class="artboard-preview"><div><div class="ab-h">修音激活态</div><div class="ab-ko">마스터 복원 ON</div></div><div class="ab-wire">3 枚芯片点亮 #7B61FF，高频曲线完整平滑补齐，乱码补全高清封面</div><div class="ab-foot"><span>点击进入演示</span><span>06</span></div></div></div>
+      <div class="artboard-card" data-flow-target="pro"><div class="artboard-meta"><span>07_Pro_EQ_Mode</span><span class="artboard-dim">360×800</span></div><div class="artboard-preview"><div><div class="ab-h">专业 5 段 EQ</div><div class="ab-ko">프로 세로형 5밴드 EQ</div></div><div class="ab-wire">紧凑频谱 + 竖向 5 段独立滑块 + USB DAC 预设徽章，零截断完整展示</div><div class="ab-foot"><span>点击进入演示</span><span>07</span></div></div></div>
+      <div class="artboard-card" data-flow-target="lyrics"><div class="artboard-meta"><span>08_Bilingual_Lyrics</span><span class="artboard-dim">360×800</span></div><div class="artboard-preview"><div><div class="ab-h">逐字双语歌词</div><div class="ab-ko">실시간 한중 가사</div></div><div class="ab-wire">「双语歌词」点亮，当前播放行高亮紫蓝卡片，上下行柔和淡出</div><div class="ab-foot"><span>点击进入演示</span><span>08</span></div></div></div>
+      <div class="artboard-card" data-flow-target="queue"><div class="artboard-meta"><span>09_Queue_Sheet_Opaque</span><span class="artboard-dim">360×800</span></div><div class="artboard-preview"><div><div class="ab-h">实色抽屉选歌</div><div class="ab-ko">불투명 시트 + 스캔</div></div><div class="ab-wire">100% 不透明 #1B1C31 抽屉 + 横向队列标签 + 单曲直选 + 底部路径扫描 & + FAB</div><div class="ab-foot"><span>点击进入演示</span><span>09</span></div></div></div>
+    </div>
+  </section>
+
+  <script src="./app.js" defer></script>
+</body>
+</html>
